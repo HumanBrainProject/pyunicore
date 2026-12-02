@@ -19,7 +19,7 @@ jobs:
         ports:
           - 8080:8080
       uftp:
-        image: ghcr.io/unicore-eu/uftp-testing-all:3.3.0
+        image: ghcr.io/unicore-eu/uftp-testing-all:3.5.3
         ports:
           - 9000:9000
           - 64434:64434
