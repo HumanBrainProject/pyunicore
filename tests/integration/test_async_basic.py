@@ -31,7 +31,7 @@ class TestAsyncBasic(unittest.IsolatedAsyncioTestCase):
             if await client.server_version_info < (9, 2, 0):
                 print("Skipping, requires server 9.2.0 or later")
                 return
-            token = await client.issue_auth_token(lifetime=600, limited=True)
+            token = await client.issue_auth_token(lifetime=600)
             print("token: %s" % token)
 
     async def test_list_application(self):

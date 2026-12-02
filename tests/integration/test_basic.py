@@ -46,7 +46,7 @@ class TestBasic(unittest.TestCase):
         if client.server_version_info() < (9, 2, 0):
             print("Skipping, requires server 9.2.0 or later")
             return
-        token = client.issue_auth_token(lifetime=600, limited=True)
+        token = client.issue_auth_token(lifetime=600)
         print("token: %s" % token)
 
 
