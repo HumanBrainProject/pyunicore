@@ -15,7 +15,7 @@ jobs:
 
     services:
       unicore:
-        image: ghcr.io/unicore-eu/unicore-testing-all:11.3.0
+        image: ghcr.io/unicore-eu/unicore-testing-all:11.2.0
         ports:
           - 8080:8080
       uftp:
