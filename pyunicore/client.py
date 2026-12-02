@@ -443,12 +443,11 @@ class Client(Resource):
 
         return Job(self.transport, job_url)
 
-    def issue_auth_token(self, lifetime=-1, renewable=False, limited=False) -> str:
+    def issue_auth_token(self, lifetime=-1, renewable=False) -> str:
         """
         Issue an authentication token (JWT) from this UNICORE server
         Args:
             lifetime: lifetime in seconds. If <=0, the server default will be used
-            limited: if True, the token will only be useable on this server
             renewable: if True, the token can be used to get a new token
         """
         url = self.resource_url + "/token"
@@ -457,8 +456,6 @@ class Client(Resource):
             params["lifetime"] = lifetime
         if renewable:
             params["renewable"] = "true"
-        if limited:
-            params["limited"] = "true"
         with closing(
             self.transport.get(
                 url=url, headers={"Accept": "text/plain"}, to_json=False, params=params

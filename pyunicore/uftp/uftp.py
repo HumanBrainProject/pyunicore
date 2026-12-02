@@ -194,12 +194,11 @@ class AuthServer:
         resource_url = self.info[self.server_name]["dataSharing"]["href"]
         return Resource(security=self.transport, resource_url=resource_url)
 
-    def issue_auth_token(self, lifetime=-1, renewable=False, limited=False) -> str:
+    def issue_auth_token(self, lifetime=-1, renewable=False) -> str:
         """
-        Issue an authentication token (JWT) from this Auth server
+        Issue a UNICORE API token (JWT) for this Auth server
         Args:
             lifetime: lifetime in seconds. If <=0, the server default will be used
-            limited: if True, the token will only be useable on this server
             renewable: if True, the token can be used to get a new token
         """
         url = self.base_url + "/token"
@@ -208,8 +207,6 @@ class AuthServer:
             params["lifetime"] = lifetime
         if renewable:
             params["renewable"] = "true"
-        if limited:
-            params["limited"] = "true"
         return self.transport.get(
             url=url, headers={"Accept": "text/plain"}, to_json=False, params=params
         ).text

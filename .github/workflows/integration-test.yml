@@ -15,9 +15,15 @@ jobs:
 
     services:
       unicore:
-        image: ghcr.io/unicore-eu/unicore-testing-all:11.0.0
+        image: ghcr.io/unicore-eu/unicore-testing-all:11.3.0
         ports:
           - 8080:8080
+      uftp:
+        image: ghcr.io/unicore-eu/uftp-testing-all:3.3.0
+        ports:
+          - 9000:9000
+          - 64434:64434
+          - 50000-50050:50000-50050
 
     steps:
     - uses: actions/checkout@v7
