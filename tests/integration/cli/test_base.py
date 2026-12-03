@@ -17,7 +17,7 @@ class TestBase(unittest.TestCase):
         cmd = base.IssueToken()
         config_file = "tests/integration/cli/preferences"
         ep = "https://localhost:8080/DEMO-SITE/rest/core"
-        args = ["-c", config_file, ep, "--lifetime", "700", "--inspect", "--limited", "--renewable"]
+        args = ["-c", config_file, ep, "--lifetime", "700", "--inspect", "--renewable"]
         cmd.run(args)
 
     def test_rest_get(self):

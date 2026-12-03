@@ -166,13 +166,6 @@ class IssueToken(Base):
             help="Token can be used to get a fresh token",
         )
         self.parser.add_argument(
-            "-L",
-            "--limited",
-            required=False,
-            action="store_true",
-            help="Token should be limited to the issuing server",
-        )
-        self.parser.add_argument(
             "-I", "--inspect", required=False, action="store_true", help="Inspect the issued token"
         )
 
@@ -204,16 +197,15 @@ class IssueToken(Base):
         token = self.issue_token(
             url=endpoint,
             lifetime=self.args.lifetime,
-            limited=self.args.limited,
             renewable=self.args.renewable,
         )
         if self.args.inspect:
             self.show_token_details(token)
         print(token)
 
-    def issue_token(self, url: str, lifetime: int, limited: bool, renewable: bool) -> str:
+    def issue_token(self, url: str, lifetime: int, renewable: bool) -> str:
         client = pyunicore.client.Client(self.credential, site_url=url)
-        return client.issue_auth_token(lifetime, renewable, limited)
+        return client.issue_auth_token(lifetime, renewable)
 
     def show_token_details(self, token: str):
         _p = token.split(".")[1]
@@ -224,6 +216,7 @@ class IssueToken(Base):
         print(f"Issued by:    {payload['iss']}")
         print(f"Valid for:    {payload.get('aud', '<unlimited>')}")
         print(f"Renewable:    {payload.get('renewable', 'no')}")
+        print(f"Token ID:     {payload.get('jti', 'n/a')}")
 
 
 class REST(Base):
