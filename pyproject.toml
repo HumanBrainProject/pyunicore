@@ -28,7 +28,7 @@ unicore = "pyunicore.cli.main:main"
 [project.entry-points."fs.opener"]
 uftp = "pyunicore.uftp.uftpfs:UFTPOpener"
 
-[project.entry-points."fsspec.spec"]
+[project.entry-points."fsspec.specs"]
 uftp = "pyunicore.uftp.uftpfsspec.UFTPFS"
 
 [project.urls]
