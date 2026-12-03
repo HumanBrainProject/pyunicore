@@ -7,6 +7,7 @@ Version 2.1.0 (mmm dd, 2026)
 ---------------------------
  - new feature: fsspec filesystem implementation
  - removed "limited" parameter from issue_auth_token()
+ - clean-up build system
 
 Version 2.0.2 (Sep 23, 2026)
 ---------------------------

@@ -1,3 +1,48 @@
+[build-system]
+requires = ["setuptools","versioneer[toml]" ]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyunicore"
+description = "Python library for using the UNICORE REST API"
+dynamic = ["version"]
+authors = [
+  {name = "Bernd Schuller", email = "b.schuller@fz-juelich.de"}
+]
+license = "BSD-3-Clause"
+requires-python = ">= 3.9"
+dependencies = ["pyjwt>=2.8",
+                "httpx>=0.28.1",
+                "aiofiles>=24.0.0"
+                ]
+
+[project.optional-dependencies]
+crypto = ["cryptography>=3.3.1", "bcrypt>=4.0.0"]
+fsspec = ["fsspec>=2026.9.0"]
+fs     = ["fs>=2.4.0", "pkg-resources-backport"]
+
+[project.scripts]
+unicore-port-forwarder = "pyunicore.forwarder:main"
+unicore = "pyunicore.cli.main:main"
+
+[project.entry-points."fs.opener"]
+uftp = "pyunicore.uftp.uftpfs:UFTPOpener"
+
+[project.entry-points."fsspec.spec"]
+uftp = "pyunicore.uftp.uftpfsspec.UFTPFS"
+
+[project.urls]
+Documentation = "https://pyunicore.readthedocs.org"
+Repository = "https://github.com/HumanBrainProject/pyunicore"
+
+[tool.versioneer]
+VCS = "git"
+style = "pep440"
+versionfile_source = "pyunicore/_version.py"
+versionfile_build = "pyunicore/_version.py"
+tag_prefix = ""
+parentdir_prefix = ""
+
 [tool.pytest.ini_options]
 addopts = "--cov=pyunicore --cov-report term-missing"
 
