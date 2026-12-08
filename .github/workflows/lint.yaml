@@ -48,24 +48,6 @@ jobs:
     - name: Lint package
       run: |
         flake8 pyunicore tests
-  pyupgrade:
-    runs-on: ubuntu-latest
-    steps:
-    - uses: actions/checkout@v7
-    - name: Set up Python
-      uses: actions/setup-python@v4
-      with:
-        python-version: '3.x'
-    - name: Install dependencies
-      run: |
-        python -m pip install --upgrade pip
-        pip install pyupgrade
-    - name: Lint package
-      run: |
-        pyupgrade \
-          --py3-plus \
-          --py36-plus \
-          $(find pyunicore tests | grep "\.py$")
   isort:
     runs-on: ubuntu-latest
     steps:

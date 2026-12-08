@@ -20,15 +20,6 @@ repos:
       - id: trailing-whitespace
         exclude: (__pycache__, *.pyc, *.pyo, *.iml, *.xml, *.cpy)
 
-  - repo: https://github.com/asottile/pyupgrade
-    rev: v3.1.0
-    hooks:
-      - id: pyupgrade
-        args: [
-            "--py3-plus",
-            "--py36-plus",
-        ]
-
   - repo: https://github.com/psf/black
     rev: 26.1.0
     hooks:
