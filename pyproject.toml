@@ -29,7 +29,7 @@ unicore = "pyunicore.cli.main:main"
 uftp = "pyunicore.uftp.uftpfs:UFTPOpener"
 
 [project.entry-points."fsspec.specs"]
-uftp = "pyunicore.uftp.uftpfsspec.UFTPFS"
+uftp = "pyunicore.uftp.fsspec.UFTPFileSystem"
 
 [project.urls]
 Documentation = "https://pyunicore.readthedocs.org"
